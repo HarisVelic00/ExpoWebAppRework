@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import TicketCard from "@/components/TicketCard";
+import type { TicketType } from "@/types/expo";
 
 type Ticket = {
   id: number;
@@ -31,14 +32,6 @@ type Expo = {
   id: number;
   title: string | null;
   organiser_id: number | null;
-};
-
-type TicketType = {
-  id: number;
-  name: string;
-  valid_days_count: number;
-  price: string;
-  expo_id: number;
 };
 
 function Tickets() {

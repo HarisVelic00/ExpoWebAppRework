@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { apiRequest } from "@/lib/api";
-import type { Expo, Industry, Location } from "@/types/expo";
+import type { Expo, Industry, Location, TicketType } from "@/types/expo";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 import { Input } from "@/components/ui/input";
@@ -15,14 +15,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
-type TicketType = {
-  id: number;
-  name: string;
-  valid_days_count: number;
-  price: string;
-  expo_id: number;
-};
 
 function ExpoDetails() {
   const { expoId } = useParams();
@@ -198,9 +190,13 @@ function ExpoDetails() {
                               <SelectItem
                                 key={type.id}
                                 value={String(type.id)}
+                                disabled={type.tickets_left === 0}
                                 className="whitespace-normal"
                               >
                                 {type.name} - {Number(type.price).toFixed(2)} KM
+                                {type.tickets_left === 0
+                                  ? " (sold out)"
+                                  : ` (${type.tickets_left} left)`}
                               </SelectItem>
                             ))}
                           </SelectContent>

@@ -1,7 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.crud import location as location_crud
+from app.core.dependencies import require_role
 from app.db.session import SessionLocal
+from app.models.user import User
 from app.schemas.location import (
     LocationCreate,
     LocationUpdate,
@@ -43,6 +45,7 @@ def read_location(location_id: int, db: Session = Depends(get_db)):
 def create_location(
     location_data: LocationCreate,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_role("organizer", "admin")),
 ):
     return location_crud.create_location(db, location_data)
 
@@ -52,6 +55,7 @@ def update_location(
     location_id: int,
     location_data: LocationUpdate,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_role("organizer", "admin")),
 ):
     location = location_crud.get_location(db, location_id)
 
@@ -68,7 +72,11 @@ def update_location(
     "/{location_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-def delete_location(location_id: int, db: Session = Depends(get_db)):
+def delete_location(
+    location_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_role("organizer", "admin")),
+):
     location = location_crud.get_location(db, location_id)
 
     if location is None:

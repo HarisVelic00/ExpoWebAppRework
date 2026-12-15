@@ -1,7 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.crud import industry as industry_crud
+from app.core.dependencies import require_role
 from app.db.session import SessionLocal
+from app.models.user import User
 from app.schemas.industry import IndustryCreate, IndustryUpdate, IndustryResponse
 from app.models.industry import Industry
 from sqlalchemy.exc import IntegrityError
@@ -40,6 +42,7 @@ def read_industry(industry_id: int, db: Session = Depends(get_db)):
 def create_industry(
     industry_data: IndustryCreate,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_role("admin")),
 ):
     return industry_crud.create_industry(db, industry_data)
 
@@ -51,6 +54,7 @@ def update_industry(
     db: Session = Depends(
         get_db,
     ),
+    current_user: User = Depends(require_role("admin")),
 ):
     industry = industry_crud.get_industry(db, industry_id)
 
@@ -67,7 +71,11 @@ def update_industry(
     "/{industry_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-def delete_industry(industry_id: int, db: Session = Depends(get_db)):
+def delete_industry(
+    industry_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_role("admin")),
+):
     industry = industry_crud.get_industry(db, industry_id)
 
     if industry is None:

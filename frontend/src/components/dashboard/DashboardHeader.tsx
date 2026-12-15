@@ -1,4 +1,4 @@
-import { Bell, Search, UserRound, Settings, LogOut } from "lucide-react";
+import { Bell, Menu, Search, UserRound, Settings, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -26,7 +26,11 @@ type Expo = {
   title: string | null;
 };
 
-function DashboardHeader() {
+type DashboardHeaderProps = {
+  onMenuClick: () => void;
+};
+
+function DashboardHeader({ onMenuClick }: DashboardHeaderProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [unreadCount, setUnreadCount] = useState(0);
@@ -76,15 +80,27 @@ function DashboardHeader() {
   );
 
   return (
-    <header className="flex h-16 items-center justify-between border-b bg-background px-8">
-      <div>
-        <h1 className="text-lg font-semibold">Dashboard</h1>
-        <p className="text-sm text-muted-foreground">
-          Manage your exhibitions and activities.
-        </p>
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b bg-background px-4 sm:px-8">
+      <div className="flex items-center gap-3">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="lg:hidden"
+          onClick={onMenuClick}
+          aria-label="Open menu"
+        >
+          <Menu className="size-5" />
+        </Button>
+
+        <div>
+          <h1 className="text-lg font-semibold">Dashboard</h1>
+          <p className="hidden text-sm text-muted-foreground sm:block">
+            Manage your exhibitions and activities.
+          </p>
+        </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2 sm:gap-4">
         <div className="relative hidden md:block">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
 
@@ -138,7 +154,7 @@ function DashboardHeader() {
         </Button>
 
         <DropdownMenu>
-          <DropdownMenuTrigger className="flex items-center gap-3 border-l pl-4 outline-none">
+          <DropdownMenuTrigger className="flex items-center gap-3 border-l pl-2 outline-none sm:pl-4">
             <div className="flex size-9 items-center justify-center rounded-full bg-muted">
               <span className="text-sm font-semibold">
                 {user?.full_name?.charAt(0).toUpperCase() ?? "U"}

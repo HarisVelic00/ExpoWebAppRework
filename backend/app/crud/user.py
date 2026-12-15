@@ -57,6 +57,13 @@ def update_user(db: Session, user: User, user_data: UserUpdate) -> User:
     return user
 
 
+def change_role(db: Session, user: User, role: str) -> User:
+    user.role = role
+    db.commit()
+    db.refresh(user)
+    return user
+
+
 def delete_user(db: Session, user: User) -> None:
     db.delete(user)
     db.commit()

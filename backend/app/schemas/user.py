@@ -23,6 +23,10 @@ class UserUpdate(BaseModel):
     about_us: str | None = Field(default=None, max_length=2000)
 
 
+class UserRoleUpdate(BaseModel):
+    role: Literal["visitor", "organizer", "admin"]
+
+
 class UserResponse(BaseModel):
     id: int
     username: str

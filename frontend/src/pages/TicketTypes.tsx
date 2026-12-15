@@ -26,19 +26,12 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Navigate } from "react-router";
+import type { TicketType } from "@/types/expo";
 
 type Expo = {
   id: number;
   title: string | null;
   organiser_id: number | null;
-};
-
-type TicketType = {
-  id: number;
-  name: string;
-  valid_days_count: number;
-  price: string;
-  expo_id: number;
 };
 
 function TicketTypes() {
@@ -49,6 +42,7 @@ function TicketTypes() {
   const [name, setName] = useState("");
   const [validDays, setValidDays] = useState("");
   const [price, setPrice] = useState("");
+  const [quantity, setQuantity] = useState("100");
   const [selectedExpo, setSelectedExpo] = useState("");
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
@@ -58,6 +52,7 @@ function TicketTypes() {
   const [editName, setEditName] = useState("");
   const [editDays, setEditDays] = useState("");
   const [editPrice, setEditPrice] = useState("");
+  const [editQuantity, setEditQuantity] = useState("");
   const [editExpo, setEditExpo] = useState("");
 
   useEffect(() => {
@@ -104,6 +99,11 @@ function TicketTypes() {
       return;
     }
 
+    if (!Number.isInteger(Number(quantity)) || Number(quantity) < 1) {
+      toast.error("Number of tickets must be at least 1.");
+      return;
+    }
+
     setCreating(true);
 
     try {
@@ -113,6 +113,7 @@ function TicketTypes() {
           name: name.trim(),
           valid_days_count: Number(validDays),
           price: Number(price),
+          quantity: Number(quantity),
           expo_id: Number(selectedExpo),
         },
       });
@@ -121,6 +122,7 @@ function TicketTypes() {
       setName("");
       setValidDays("1");
       setPrice("");
+      setQuantity("100");
       toast.success("Ticket type created successfully.");
     } catch (error) {
       toast.error(
@@ -138,6 +140,7 @@ function TicketTypes() {
     setEditName(type.name);
     setEditDays(String(type.valid_days_count));
     setEditPrice(String(type.price));
+    setEditQuantity(String(type.quantity));
     setEditExpo(String(type.expo_id));
   };
 
@@ -150,6 +153,8 @@ function TicketTypes() {
       Number(editDays) < 1 ||
       !Number.isFinite(Number(editPrice)) ||
       Number(editPrice) <= 0 ||
+      !Number.isInteger(Number(editQuantity)) ||
+      Number(editQuantity) < 1 ||
       !editExpo
     ) {
       toast.error("Please enter valid ticket type details.");
@@ -167,6 +172,7 @@ function TicketTypes() {
             name: editName.trim(),
             valid_days_count: Number(editDays),
             price: Number(editPrice),
+            quantity: Number(editQuantity),
             expo_id: Number(editExpo),
           },
         },
@@ -279,6 +285,16 @@ function TicketTypes() {
                 onChange={(event) => setPrice(event.target.value)}
                 required
               />
+
+              <Input
+                type="number"
+                min="1"
+                step="1"
+                placeholder="Number of tickets available"
+                value={quantity}
+                onChange={(event) => setQuantity(event.target.value)}
+                required
+              />
             </div>
 
             <Button type="submit" disabled={creating || expos.length === 0}>
@@ -359,6 +375,18 @@ function TicketTypes() {
                           required
                         />
 
+                        <Input
+                          type="number"
+                          min="1"
+                          step="1"
+                          value={editQuantity}
+                          onChange={(event) =>
+                            setEditQuantity(event.target.value)
+                          }
+                          placeholder="Number of tickets available"
+                          required
+                        />
+
                         <div className="flex gap-2">
                           <Button type="submit" disabled={saving}>
                             {saving ? "Saving..." : "Save changes"}
@@ -395,6 +423,19 @@ function TicketTypes() {
                           <span className="text-muted-foreground">Price</span>
                           <span className="font-semibold">
                             {Number(type.price).toFixed(2)} KM
+                          </span>
+                        </div>
+
+                        <div className="flex justify-between text-sm">
+                          <span className="text-muted-foreground">
+                            Tickets left
+                          </span>
+                          <span
+                            className={
+                              type.tickets_left === 0 ? "text-destructive" : ""
+                            }
+                          >
+                            {type.tickets_left} of {type.quantity}
                           </span>
                         </div>
 

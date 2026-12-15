@@ -12,6 +12,7 @@ class TicketType(Base):
     name: Mapped[str] = mapped_column(Text, nullable=False)
     valid_days_count: Mapped[int] = mapped_column(Integer, nullable=False)
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
+    quantity: Mapped[int] = mapped_column(Integer, nullable=False, server_default="100")
 
     expo_id: Mapped[int] = mapped_column(ForeignKey("Expos.id"), nullable=False)
 

@@ -9,6 +9,7 @@ from app.schemas.ticket_type import (
 )
 from app.core.dependencies import require_role
 from app.models.user import User
+from app.models.ticket_type import TicketType
 from app.crud import expo as expo_crud
 from sqlalchemy.exc import IntegrityError
 
@@ -20,9 +21,20 @@ def get_db():
         yield db
 
 
+def with_tickets_left(ticket_type: TicketType, sold: int) -> TicketTypeResponse:
+    response = TicketTypeResponse.model_validate(ticket_type)
+    response.tickets_left = max(ticket_type.quantity - sold, 0)
+    return response
+
+
 @router.get("/", response_model=list[TicketTypeResponse])
 def read_ticket_types(db: Session = Depends(get_db)):
-    return ticket_type_crud.get_ticket_types(db)
+    sold_by_type = ticket_type_crud.count_sold_by_type(db)
+
+    return [
+        with_tickets_left(ticket_type, sold_by_type.get(ticket_type.id, 0))
+        for ticket_type in ticket_type_crud.get_ticket_types(db)
+    ]
 
 
 @router.get("/{ticket_type_id}", response_model=TicketTypeResponse)
@@ -38,7 +50,9 @@ def read_ticket_type(
             detail="Ticket type not found",
         )
 
-    return ticket_type
+    sold = ticket_type_crud.count_sold(db, ticket_type.id)
+
+    return with_tickets_left(ticket_type, sold)
 
 
 @router.post(
@@ -66,7 +80,9 @@ def create_ticket_type(
             detail="You can only create ticket types for your own expos",
         )
 
-    return ticket_type_crud.create_ticket_type(db, ticket_type_data)
+    ticket_type = ticket_type_crud.create_ticket_type(db, ticket_type_data)
+
+    return with_tickets_left(ticket_type, 0)
 
 
 @router.put("/{ticket_type_id}", response_model=TicketTypeResponse)
@@ -111,7 +127,17 @@ def update_ticket_type(
             detail="You can only assign ticket types to your own expos",
         )
 
-    return ticket_type_crud.update_ticket_type(db, ticket_type, ticket_type_data)
+    sold = ticket_type_crud.count_sold(db, ticket_type.id)
+
+    if ticket_type_data.quantity < sold:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Quantity cannot be lower than the {sold} tickets already sold",
+        )
+
+    ticket_type = ticket_type_crud.update_ticket_type(db, ticket_type, ticket_type_data)
+
+    return with_tickets_left(ticket_type, sold)
 
 
 @router.delete(

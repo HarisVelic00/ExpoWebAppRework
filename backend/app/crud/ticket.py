@@ -5,6 +5,7 @@ from app.models.ticket_type import TicketType
 from app.models.expo import Expo
 from app.schemas.ticket import TicketPurchase, TicketCreate
 from app.models.notification import Notification
+from app.crud.ticket_type import count_sold
 
 
 def get_tickets(db: Session) -> list[Ticket]:
@@ -25,15 +26,23 @@ def get_tickets_by_expo(db: Session, expo_id: int) -> list[Ticket]:
     return db.query(Ticket).filter(Ticket.expo_id == expo_id).order_by(Ticket.id).all()
 
 
+def check_not_sold_out(db: Session, ticket_type: TicketType) -> None:
+    if count_sold(db, ticket_type.id) >= ticket_type.quantity:
+        raise ValueError("This ticket type is sold out")
+
+
 def purchase_ticket(
     db: Session,
     ticket_data: TicketPurchase,
     user_id: int,
 ) -> Ticket:
-    ticket_type = db.get(TicketType, ticket_data.ticket_type_id)
+    # Lock the row so two people can't buy the last ticket at the same time.
+    ticket_type = db.get(TicketType, ticket_data.ticket_type_id, with_for_update=True)
 
     if ticket_type is None:
         raise ValueError("Ticket type not found")
+
+    check_not_sold_out(db, ticket_type)
 
     expo = db.get(Expo, ticket_type.expo_id)
 
@@ -87,10 +96,12 @@ def purchase_ticket(
 
 
 def create_ticket(db: Session, ticket_data: TicketCreate) -> Ticket:
-    ticket_type = db.get(TicketType, ticket_data.ticket_type_id)
+    ticket_type = db.get(TicketType, ticket_data.ticket_type_id, with_for_update=True)
 
     if ticket_type is None:
         raise ValueError("Ticket type not found")
+
+    check_not_sold_out(db, ticket_type)
 
     expo = db.get(Expo, ticket_data.expo_id)
 

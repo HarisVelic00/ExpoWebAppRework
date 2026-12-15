@@ -33,3 +33,13 @@ export type ExpoFormData = {
   location_id: string;
   industry_id: string;
 };
+
+export type TicketType = {
+  id: number;
+  name: string;
+  valid_days_count: number;
+  price: string;
+  quantity: number;
+  tickets_left: number;
+  expo_id: number;
+};
