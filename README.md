@@ -166,7 +166,3 @@ The checkout is a simulation. Use the test card `4242 4242 4242 4242` with any f
 ├── .github/workflows/   # CI
 └── compose.yaml         # PostgreSQL and pgAdmin
 ```
-
-## License
-
-Available for educational and portfolio purposes.
