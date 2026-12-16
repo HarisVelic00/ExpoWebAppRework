@@ -1,4 +1,8 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
+from app.core.config import settings
+from app.db.seed import seed_demo_data
 from app.routers.industries import router as industries_router
 from app.routers.locations import router as locations_router
 from app.routers.ticket_types import router as ticket_types_router
@@ -11,7 +15,14 @@ from app.routers.dashboard import router as dashboard_router
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if settings.seed_demo_data:
+        seed_demo_data()
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 TRUSTED_ORIGINS = {
     "http://localhost:5173",

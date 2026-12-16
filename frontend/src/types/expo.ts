@@ -43,3 +43,20 @@ export type TicketType = {
   tickets_left: number;
   expo_id: number;
 };
+
+export type TicketTypeStats = {
+  id: number;
+  name: string;
+  price: string;
+  quantity: number;
+  sold: number;
+  revenue: string;
+};
+
+export type ExpoStats = {
+  expo_id: number;
+  tickets_sold: number;
+  tickets_total: number;
+  revenue: string;
+  ticket_types: TicketTypeStats[];
+};

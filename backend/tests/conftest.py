@@ -19,6 +19,8 @@ os.environ.setdefault(
     "postgresql+psycopg://admin:admin@localhost:5432/ExpoWebApp_test",
 )
 os.environ.setdefault("SECRET_KEY", "test-only-secret-key-0123456789abcdef")
+# Tests start from an empty database, whatever the developer's .env says.
+os.environ["SEED_DEMO_DATA"] = "false"
 
 from app.db.session import engine  # noqa: E402
 from app.main import app  # noqa: E402

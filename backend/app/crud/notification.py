@@ -47,8 +47,6 @@ def update_notification(
     notification: Notification,
     notification_data: NotificationUpdate,
 ) -> Notification:
-    notification.title = notification_data.title
-    notification.content = notification_data.content
     notification.is_seen = notification_data.is_seen
 
     db.commit()

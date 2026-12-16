@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
+import ExpoStatsPanel from "@/components/ExpoStatsPanel";
 import { apiRequest } from "@/lib/api";
 import type { Expo, Industry, Location, TicketType } from "@/types/expo";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,6 @@ function ExpoDetails() {
   const [ticketTypes, setTicketTypes] = useState<TicketType[]>([]);
   const [selectedTicketType, setSelectedTicketType] = useState("");
   const [purchaseDate, setPurchaseDate] = useState("");
-  const [isPurchasing, setIsPurchasing] = useState(false);
   const { user } = useAuth();
 
   const getIndustryName = (industryId: number | null) => {
@@ -81,29 +81,15 @@ function ExpoDetails() {
     loadExpoDetails();
   }, [expoId, navigate]);
 
-  async function handlePurchase() {
+  function handlePurchase() {
     if (!selectedTicketType || !purchaseDate) {
       toast.error("Please select a ticket type and purchase date.");
       return;
     }
-    setIsPurchasing(true);
-    try {
-      await apiRequest("/tickets/purchase", {
-        method: "POST",
-        body: {
-          ticket_type_id: Number(selectedTicketType),
-          date_from: `${purchaseDate}T09:00:00`,
-        },
-      });
-      toast.success("Ticket purchased successfully!");
-      navigate("/dashboard/tickets");
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to purchase ticket.",
-      );
-    } finally {
-      setIsPurchasing(false);
-    }
+
+    navigate(
+      `/dashboard/checkout?ticketType=${selectedTicketType}&date=${purchaseDate}`,
+    );
   }
 
   return (
@@ -160,6 +146,15 @@ function ExpoDetails() {
                 </div>
               </div>
             </div>
+
+            {(user?.role === "admin" ||
+              (user?.role === "organizer" &&
+                expo.organiser_id === user.id)) && (
+              <div className="space-y-4 rounded-lg border p-6">
+                <h2 className="text-xl font-semibold">Sales</h2>
+                <ExpoStatsPanel expoId={expo.id} />
+              </div>
+            )}
 
             {user?.role === "visitor" && (
               <div className="space-y-4 rounded-lg border p-6">
@@ -219,11 +214,9 @@ function ExpoDetails() {
                       <Button
                         className="w-full"
                         onClick={handlePurchase}
-                        disabled={
-                          isPurchasing || !selectedTicketType || !purchaseDate
-                        }
+                        disabled={!selectedTicketType || !purchaseDate}
                       >
-                        {isPurchasing ? "Purchasing..." : "Purchase Ticket"}
+                        Continue to checkout
                       </Button>
                     </div>
                   </>

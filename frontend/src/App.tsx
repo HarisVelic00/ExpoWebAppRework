@@ -17,6 +17,7 @@ import Home from "./pages/Home";
 import PublicExpos from "./pages/PublicExpos";
 import PublicExpoDetails from "./pages/PublicExpoDetails";
 import Users from "./pages/Users";
+import Checkout from "./pages/Checkout";
 
 function App() {
   return (
@@ -39,6 +40,9 @@ function App() {
           />
           <Route path="/dashboard/expos/:expoId" element={<ExpoDetails />} />
           <Route path="/dashboard/tickets" element={<Tickets />} />
+          <Route element={<ProtectedRoute allowedRoles={["visitor"]} />}>
+            <Route path="/dashboard/checkout" element={<Checkout />} />
+          </Route>
           <Route
             element={<ProtectedRoute allowedRoles={["organizer", "admin"]} />}
           >

@@ -5,7 +5,6 @@ from app.core.dependencies import require_role
 from app.db.session import SessionLocal
 from app.models.user import User
 from app.schemas.industry import IndustryCreate, IndustryUpdate, IndustryResponse
-from app.models.industry import Industry
 from sqlalchemy.exc import IntegrityError
 
 router = APIRouter(prefix="/industries", tags=["Industries"])
