@@ -6,7 +6,7 @@ A web platform for exhibitions. Organizers create exhibitions and sell tickets, 
 
 > Portfolio project. Checkout is simulated: no real payment is made and card details never leave the browser.
 
-![Landing page](images/home.jpg)
+![Landing page](images/home.png)
 
 ## Features
 
@@ -23,32 +23,32 @@ A web platform for exhibitions. Organizers create exhibitions and sell tickets, 
 - A dashboard that shows different information for each role
 - Works on phones: the dashboard menu slides in from the side on small screens
 
-| Exhibition page | Checkout | Organizer sales |
-|-----------------|----------|-----------------|
+| Exhibition page                     | Checkout                         | Organizer sales                       |
+| ----------------------------------- | -------------------------------- | ------------------------------------- |
 | ![Exhibition page](images/expo.png) | ![Checkout](images/checkout.png) | ![Sales statistics](images/stats.png) |
 
-| Admin: users | Mobile menu |
-|--------------|-------------|
+| Admin: users                    | Mobile menu                       |
+| ------------------------------- | --------------------------------- |
 | ![Users page](images/users.png) | ![Mobile menu](images/mobile.png) |
 
 ## Roles
 
-| Role      | Can do                                                          |
-|-----------|-----------------------------------------------------------------|
-| Anyone    | Browse exhibitions and see ticket availability (no login needed)   |
-| Visitor   | Everything above, plus buy tickets (demo checkout) and see own tickets and notifications |
+| Role      | Can do                                                                                                                                                |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Anyone    | Browse exhibitions and see ticket availability (no login needed)                                                                                      |
+| Visitor   | Everything above, plus buy tickets (demo checkout) and see own tickets and notifications                                                              |
 | Organizer | Everything a visitor can, plus manage exhibitions, ticket types and issued tickets, see sales statistics for their own exhibitions, and add locations |
-| Admin     | Everything, plus manage users and industries and send notifications |
+| Admin     | Everything, plus manage users and industries and send notifications                                                                                   |
 
 New accounts can register as visitor or organizer. Admins can only be created from the command line (see below).
 
 ## Tech stack
 
-| Part     | Technologies |
-|----------|--------------|
-| Backend  | Python, FastAPI, SQLAlchemy, Alembic, Pydantic, PostgreSQL |
+| Part     | Technologies                                                   |
+| -------- | -------------------------------------------------------------- |
+| Backend  | Python, FastAPI, SQLAlchemy, Alembic, Pydantic, PostgreSQL     |
 | Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router |
-| Tooling  | uv, Docker Compose, pytest, GitHub Actions |
+| Tooling  | uv, Docker Compose, pytest, GitHub Actions                     |
 
 ## Getting started
 
@@ -106,7 +106,7 @@ When `SEED_DEMO_DATA=true`, the API fills the database on startup with:
 - 3 accounts, all with the password `Password123!`
 
 | Username    | Role      |
-|-------------|-----------|
+| ----------- | --------- |
 | `admin`     | Admin     |
 | `organizer` | Organizer |
 | `visitor`   | Visitor   |
