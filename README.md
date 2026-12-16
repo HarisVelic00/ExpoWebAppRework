@@ -23,32 +23,32 @@ A web platform for exhibitions. Organizers create exhibitions and sell tickets, 
 - A dashboard that shows different information for each role
 - Works on phones: the dashboard menu slides in from the side on small screens
 
-| Exhibition page                     | Checkout                         | Organizer sales                       |
-| ----------------------------------- | -------------------------------- | ------------------------------------- |
+| Exhibition page | Checkout | Organizer sales |
+|-----------------|----------|-----------------|
 | ![Exhibition page](images/expo.png) | ![Checkout](images/checkout.png) | ![Sales statistics](images/stats.png) |
 
-| Admin: users                    | Mobile menu                       |
-| ------------------------------- | --------------------------------- |
-| ![Users page](images/users.png) | ![Mobile menu](images/mobile.png) |
+| Admin: users                    | Mobile menu                                                 |
+| ------------------------------- | ----------------------------------------------------------- |
+| ![Users page](images/users.png) | <img src="images/mobile.png" width="260" alt="Mobile menu"> |
 
 ## Roles
 
-| Role      | Can do                                                                                                                                                |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Anyone    | Browse exhibitions and see ticket availability (no login needed)                                                                                      |
-| Visitor   | Everything above, plus buy tickets (demo checkout) and see own tickets and notifications                                                              |
+| Role      | Can do                                                          |
+|-----------|-----------------------------------------------------------------|
+| Anyone    | Browse exhibitions and see ticket availability (no login needed)   |
+| Visitor   | Everything above, plus buy tickets (demo checkout) and see own tickets and notifications |
 | Organizer | Everything a visitor can, plus manage exhibitions, ticket types and issued tickets, see sales statistics for their own exhibitions, and add locations |
-| Admin     | Everything, plus manage users and industries and send notifications                                                                                   |
+| Admin     | Everything, plus manage users and industries and send notifications |
 
 New accounts can register as visitor or organizer. Admins can only be created from the command line (see below).
 
 ## Tech stack
 
-| Part     | Technologies                                                   |
-| -------- | -------------------------------------------------------------- |
-| Backend  | Python, FastAPI, SQLAlchemy, Alembic, Pydantic, PostgreSQL     |
+| Part     | Technologies |
+|----------|--------------|
+| Backend  | Python, FastAPI, SQLAlchemy, Alembic, Pydantic, PostgreSQL |
 | Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router |
-| Tooling  | uv, Docker Compose, pytest, GitHub Actions                     |
+| Tooling  | uv, Docker Compose, pytest, GitHub Actions |
 
 ## Getting started
 
@@ -85,7 +85,7 @@ uv run python -m uvicorn app.main:app --reload
 
 The API runs on http://localhost:8000 and its documentation on http://localhost:8000/docs.
 
-With `SEED_DEMO_DATA=true` in your `.env` (it is in `.env.example`), the first start also fills the empty database with demo data, see [Demo data](#demo-data).
+With `SEED_DEMO_DATA=true` in your `.env` (it is in `.env.example`), the first start also fills the empty database with demo data, see [Demo data](#4-demo-data).
 
 ### 3. Frontend
 
@@ -106,7 +106,7 @@ When `SEED_DEMO_DATA=true`, the API fills the database on startup with:
 - 3 accounts, all with the password `Password123!`
 
 | Username    | Role      |
-| ----------- | --------- |
+|-------------|-----------|
 | `admin`     | Admin     |
 | `organizer` | Organizer |
 | `visitor`   | Visitor   |
@@ -132,9 +132,9 @@ cd backend
 uv run python -m pytest
 ```
 
-They check registration, login, the demo data, the origin check, the role rules (who can create, change or delete what), notifications, ticket capacity (including selling out and lowering the quantity) the admin user management and the sales statistics (including who is allowed to see them). The frontend is checked with `npm run lint` and `npm run build`. GitHub Actions runs all of it on every push, with the backend on Python 3.13, 3.14 and 3.15.
+They check registration, login, the demo data, the origin check, the role rules (who can create, change or delete what), notifications, ticket capacity (including selling out and lowering the quantity), the admin user management and the sales statistics (including who is allowed to see them). The frontend is checked with `npm run lint` and `npm run build`. GitHub Actions runs all of it on every push, with the backend on Python 3.13, 3.14 and 3.15.
 
-### Demo checkout
+## Demo checkout
 
 The checkout is a simulation. Use the test card `4242 4242 4242 4242` with any future expiry date and any 3 digits. The form checks the card number with the Luhn algorithm, the expiry date and the CVC, then waits a moment to imitate a payment. Only the ticket type and date are sent to the server, the card fields stay in the browser.
 
