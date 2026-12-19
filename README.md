@@ -6,7 +6,11 @@ A web platform for exhibitions. Organizers create exhibitions and sell tickets, 
 
 > Portfolio project. Checkout is simulated: no real payment is made and card details never leave the browser.
 
-![Landing page](images/home.png)
+<table>
+  <tr>
+    <td align="center"><img src="images/home.png" width="100%" alt="Landing page"><br><sub>Landing page</sub></td>
+  </tr>
+</table>
 
 ## Features
 
@@ -23,13 +27,20 @@ A web platform for exhibitions. Organizers create exhibitions and sell tickets, 
 - A dashboard that shows different information for each role
 - Works on phones: the dashboard menu slides in from the side on small screens
 
-| Exhibition page | Checkout | Organizer sales |
-|-----------------|----------|-----------------|
-| ![Exhibition page](images/expo.png) | ![Checkout](images/checkout.png) | ![Sales statistics](images/stats.png) |
+<table>
+  <tr>
+    <td align="center"><img src="images/expo.png" width="100%" alt="Exhibition page"><br><sub>Exhibition page</sub></td>
+    <td align="center"><img src="images/checkout.png" width="100%" alt="Checkout"><br><sub>Checkout</sub></td>
+    <td align="center"><img src="images/stats.png" width="100%" alt="Sales statistics"><br><sub>Organizer sales</sub></td>
+  </tr>
+</table>
 
-| Admin: users                    | Mobile menu                                                 |
-| ------------------------------- | ----------------------------------------------------------- |
-| ![Users page](images/users.png) | <img src="images/mobile.png" width="260" alt="Mobile menu"> |
+<table>
+  <tr>
+    <td width="70%" align="center"><img src="images/users.png" width="100%" alt="Users page"><br><sub>Admin: users</sub></td>
+    <td width="30%" align="center"><img src="images/mobile.png" width="100%" alt="Mobile menu"><br><sub>Mobile menu</sub></td>
+  </tr>
+</table>
 
 ## Roles
 
